@@ -55,7 +55,7 @@ export const NavBar = ({ token, setToken, isAdmin }) => {
                 <Link to="/myposts" className="navbar-item">My Posts</Link>
                 {isAdmin && (
                   <div className={`navbar-item has-dropdown${adminDropdownOpen ? ' is-active' : ''}`}>
-                    <a className="navbar-link" onClick={(e) => { e.stopPropagation(); setAdminDropdownOpen(o => !o) }}>
+                    <a className="navbar-link" href="/" onClick={(e) => { e.preventDefault(); e.stopPropagation(); setAdminDropdownOpen(o => !o) }}>
                       Admin
                     </a>
                     <div className="navbar-dropdown">

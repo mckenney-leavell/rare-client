@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import { Link, useNavigate, useParams } from "react-router-dom"
 import { getPost, deletePost } from "../../managers/PostManager"
 import { getPostComments, deleteComment } from "../../managers/CommentManager"
@@ -16,13 +16,13 @@ export const PostDetail = ({ isAdmin }) => {
 
   const currentUserId = parseInt(localStorage.getItem("current_user_id"))
 
-  const loadReactions = () => getPostReactions(postId).then(setReactions)
+  const loadReactions = useCallback(() => getPostReactions(postId).then(setReactions), [postId])
 
   useEffect(() => {
     getPost(postId).then(setPost)
     getPostComments(postId).then(setComments)
     loadReactions()
-  }, [postId])
+  }, [postId, loadReactions])
 
   const handleReactionClick = (reaction) => {
     if (reaction.user_reacted) {
@@ -41,7 +41,7 @@ export const PostDetail = ({ isAdmin }) => {
       <div className="container">
         <h1 className="title">{post.title}</h1>
         <p className="subtitle">
-          By {post.user.username}
+          By <Link to={`/profiles/${post.user.id}`}>{post.user.username}</Link>
           {post.category && <> &middot; {post.category.label}</>}
           {post.publication_date && (
             <> &middot; {formatPublicationDate(post.publication_date)}</>
