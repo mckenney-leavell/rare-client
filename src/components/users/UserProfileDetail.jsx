@@ -82,6 +82,10 @@ export const UserProfileDetail = () => {
               <th>User Type</th>
               <td>{profile.user_type}</td>
             </tr>
+            <tr>
+              <th>Posts</th>
+              <td>{profile.post_count}</td>
+            </tr>
             {String(userId) === String(currentUserId) && (
               <tr>
                 <th>Subscribers</th>
